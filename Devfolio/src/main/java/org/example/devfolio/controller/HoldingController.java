@@ -5,9 +5,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.example.devfolio.dto.ApiResponse;
 import org.example.devfolio.dto.HoldingDTO;
 import org.example.devfolio.dto.HoldingValuationDTO;
@@ -81,8 +79,8 @@ public class HoldingController {
             description = "Retrieve a specific holding by its unique identifier"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Holding retrieved successfully"),
-            @ApiResponse(responseCode = "404", description = "Holding not found")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Holding retrieved successfully"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Holding not found")
     })
     public ResponseEntity<ApiResponse<HoldingDTO>> getHoldingById(
             @Parameter(description = "Holding ID") @PathVariable Long id) {
@@ -108,10 +106,10 @@ public class HoldingController {
             description = "Update an existing portfolio holding with new details"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Holding updated successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid input or validation error"),
-            @ApiResponse(responseCode = "404", description = "Holding not found"),
-            @ApiResponse(responseCode = "409", description = "Ticker already exists")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Holding updated successfully"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid input or validation error"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Holding not found"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Ticker already exists")
     })
     public ResponseEntity<ApiResponse<HoldingDTO>> updateHolding(
             @Parameter(description = "Holding ID") @PathVariable Long id,
@@ -137,8 +135,8 @@ public class HoldingController {
             description = "Remove a portfolio holding by its ID"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "204", description = "Holding deleted successfully"),
-            @ApiResponse(responseCode = "404", description = "Holding not found")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "204", description = "Holding deleted successfully"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Holding not found")
     })
     public ResponseEntity<ApiResponse<?>> deleteHolding(
             @Parameter(description = "Holding ID") @PathVariable Long id) {
@@ -164,8 +162,8 @@ public class HoldingController {
             description = "Retrieve a holding by its ticker symbol (e.g., AAPL, GOOGL)"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Holding found"),
-            @ApiResponse(responseCode = "404", description = "Holding with this ticker not found")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Holding found"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Holding with this ticker not found")
     })
     public ResponseEntity<ApiResponse<HoldingDTO>> findByTicker(
             @Parameter(description = "Ticker symbol") @PathVariable String ticker) {
@@ -190,7 +188,7 @@ public class HoldingController {
             description = "Retrieve all holdings of a specific type (STOCK, BOND, or CASH)"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Holdings retrieved by type")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Holdings retrieved by type")
     })
     public ResponseEntity<ApiResponse<List<HoldingDTO>>> findByAssetType(
             @Parameter(description = "Asset type: STOCK, BOND, or CASH") @PathVariable AssetType assetType) {
@@ -215,7 +213,7 @@ public class HoldingController {
             description = "Search for holdings by asset name (case-insensitive, supports partial matches)"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Search completed successfully")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Search completed successfully")
     })
     public ResponseEntity<ApiResponse<List<HoldingDTO>>> searchByName(
             @Parameter(description = "Asset name (partial match allowed)") @RequestParam String name) {
@@ -258,7 +256,7 @@ public class HoldingController {
             description = "Get the count of holdings for a specific asset type (STOCK, BOND, or CASH)"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Count retrieved successfully")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Count retrieved successfully")
     })
     public ResponseEntity<ApiResponse<?>> countByAssetType(
             @Parameter(description = "Asset type: STOCK, BOND, or CASH") @PathVariable AssetType assetType) {
@@ -286,8 +284,8 @@ public class HoldingController {
             description = "Get detailed valuation for a holding including current market price, total value, and profit/loss"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Valuation retrieved successfully"),
-            @ApiResponse(responseCode = "404", description = "Holding not found")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Valuation retrieved successfully"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Holding not found")
     })
     public ResponseEntity<ApiResponse<HoldingValuationDTO>> getHoldingValuation(
             @Parameter(description = "Holding ID") @PathVariable Long id) {
@@ -312,7 +310,7 @@ public class HoldingController {
             description = "Get valuation details for all holdings with current market prices"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Valuations retrieved successfully")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Valuations retrieved successfully")
     })
     public ResponseEntity<ApiResponse<List<HoldingValuationDTO>>> getAllHoldingsValuation() {
         List<HoldingValuationDTO> valuations = holdingService.getAllHoldingsValuation();
@@ -336,7 +334,7 @@ public class HoldingController {
             description = "Get aggregate portfolio metrics including total value, gain/loss, and performance"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Portfolio summary retrieved successfully")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Portfolio summary retrieved successfully")
     })
     public ResponseEntity<ApiResponse<PortfolioSummary>> getPortfolioSummary() {
         PortfolioSummary summary = holdingService.calculatePortfolioSummary();

@@ -303,6 +303,7 @@ public class HoldingService {
 
     // ============= Existing Helper Methods =============
 
+    /**
      * Validate HoldingDTO input.
      *
      * @param holdingDTO the DTO to validate
